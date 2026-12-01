@@ -729,6 +729,8 @@
 /* ── Settings: three grouped lists, logout on its own ─────────────────────── */
 .theme-key-avio-soft .settings-divider { display: none; }
 .theme-key-avio-soft.app-shell :is(.settings-links-block, .settings-list, .settings-admin-block) { display: grid; gap: 0; }
+/* Core frames .settings-group in a square box; the theme's rows draw their own rounded frame. */
+.theme-key-avio-soft.app-shell :is(.settings-links-block, .settings-list).settings-group { border: 0; border-radius: 0; background: none; }
 .theme-key-avio-soft.app-shell :is(.settings-links-block, .settings-list, .settings-admin-block) > .settings-row {
   min-height: 56px;
   padding: var(--sp-2, 8px) var(--sp-4, 16px);
@@ -2749,6 +2751,23 @@ html[data-avio-daypart="evening"] .theme-key-avio-soft .avio-orb {
 .theme-key-avio-soft .app-toast[data-type="success"] [data-icon] { color: var(--s-go); }
 .theme-key-avio-soft .app-toast[data-type="error"] { border-color: color-mix(in srgb, var(--danger) 40%, var(--s-edge)); }
 .theme-key-avio-soft .app-toast[data-type="error"] [data-icon] { color: var(--danger); }
+/* Core pins toasts to the bottom, where the theme's sheets keep their buttons: "Trial activated"
+   covered the OK of the activation sheet that opens with it. While a window is open on a phone
+   or tablet, toasts come in from the top instead (the same rules Sonner uses for the top). */
+@media (max-width: 1023px) {
+  html.theme-key-avio-soft:has(.dialog, [role="dialog"]) [data-sonner-toaster][data-y-position="bottom"] {
+    top: max(12px, calc(var(--content-safe-area-top, 0px) + 8px));
+    bottom: auto;
+  }
+  html.theme-key-avio-soft:has(.dialog, [role="dialog"]) [data-sonner-toast][data-y-position="bottom"] {
+    top: 0;
+    bottom: auto;
+    --lift: 1;
+    --lift-amount: var(--gap);
+  }
+  /* only the starting point: once mounted, Sonner's own --y has to win */
+  html.theme-key-avio-soft:has(.dialog, [role="dialog"]) [data-sonner-toast][data-y-position="bottom"]:not([data-mounted="true"]) { --y: translateY(-100%); }
+}
 
 /* "Turn off theme effects": Core pins it over every screen. The theme keeps it only on the
    settings screen, as a quiet link under the list. */

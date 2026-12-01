@@ -152,6 +152,11 @@ Every commit is checked by Core's package validator in GitHub Actions; a tag bui
 Since 2.5.1 the theme supports Core's compact home (`WEBAPP_COMPACT_HOME_ENABLED`): the lock and
 its moods, and the mint, amber and sleeping cards work there too.
 
+2.5.7 is checked on Core dev `788ba8b2`. While a window is open, toasts on phones and tablets
+come in from the top: Core keeps them at the bottom, where the theme's sheets have their buttons, and
+"Trial activated" covered OK in the activation window. Settings groups no longer show Core's square
+frame behind the theme's rounded rows.
+
 2.5.6 is checked on Core 3.8.5. Core now draws the headers of Devices, Bonuses, gifts, Support,
 Security, Notifications, Payment history and the partner cabinet with one component and adds its own
 Back link. The theme styles them like its earlier headers: a large heavy title and a bare accent

@@ -152,6 +152,11 @@ Every commit is checked by Core's package validator in GitHub Actions; a tag bui
 Since 2.5.1 the theme supports Core's compact home (`WEBAPP_COMPACT_HOME_ENABLED`): the lock and
 its moods, and the mint, amber and sleeping cards work there too.
 
+2.5.8 is checked on Core dev `c04cfbb3`. "New ticket" in Support is readable again: Core made it
+a plain primary button with white text while the theme painted it mint. Tab bar labels fit on phones
+with Support in the bar, a banner's close button is small and flat, and the one in the activation
+window is back at the top.
+
 2.5.7 is checked on Core dev `788ba8b2`. While a window is open, toasts on phones and tablets
 come in from the top: Core keeps them at the bottom, where the theme's sheets have their buttons, and
 "Trial activated" covered OK in the activation window. Settings groups no longer show Core's square

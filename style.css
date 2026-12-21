@@ -3015,3 +3015,34 @@ html.theme-key-avio-soft .theme-effects-control .btn {
 @media (prefers-reduced-motion: reduce) {
   .theme-key-avio-soft .maintenance-icon { animation: none; }
 }
+
+/* Core 3.9.0: "New ticket" is a plain primary button now, so it takes the green one's face. */
+.theme-key-avio-soft.app-shell .btn-primary.support-new-ticket-button {
+  border: 0;
+  background: var(--s-go);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--s-go-floor);
+}
+.theme-key-avio-soft.app-shell .btn-primary.support-new-ticket-button:active { box-shadow: 0 0 0 var(--s-go-floor); }
+
+/* A banner's close button: a small flat cross inside the banner, not a raised key on its corner. */
+.theme-key-avio-soft.app-shell .btn.home-banner-close {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 4px 4px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Two-line dialog titles: the close button stays at the top. */
+.theme-key-avio-soft .activation-success-dialog > .dialog-head { align-items: flex-start; }
+
+/* Tab bar with Support in it: every label fits its cell on phones, six tabs (an admin's) included. */
+@media (max-width: 420px) {
+  .theme-key-avio-soft .bottom-nav .bottom-nav-label { font-size: 10px; letter-spacing: -0.03em; }
+  .theme-key-avio-soft .bottom-nav:is(.bottom-nav-many, .bottom-nav-five:has(> .rail-admin-entry)) .bottom-nav-label { font-size: 9px; letter-spacing: -0.06em; }
+}

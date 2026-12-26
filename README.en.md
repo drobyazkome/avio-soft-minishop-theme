@@ -78,7 +78,9 @@ How it is switched on:
   is shown large on a green plate with ∞.
 
 **Screens.**
-- One family of cards: a 2 px edge, a floor underneath, buttons that sink when pressed.
+- One family of cards with a 2 px edge. Only things you can press have a floor, and they sink into it.
+- The primary button follows the state: renew when the end is near, top up when premium traffic is gone.
+- Settings sections and help topics have their own pastel colours; server status is green while all is well.
 - Settings in three groups with "Log out" apart; on Bonuses, "Invite a friend" comes first.
 - Empty screens show the lock in a fitting pose: with a phone (no devices), a headset (no tickets),
   a gift (no partner clients), a key (no passkeys), a magnifier (no instructions).
@@ -151,6 +153,13 @@ Every commit is checked by Core's package validator in GitHub Actions; a tag bui
 
 Since 2.5.1 the theme supports Core's compact home (`WEBAPP_COMPACT_HOME_ENABLED`): the lock and
 its moods, and the mint, amber and sleeping cards work there too.
+
+2.5.9 is checked on Core 3.9.1. Fixed: payment and top-up sheets wider than a phone because of a long
+payment method name; the balance covering the trial offer on windows up to 780 px; the main button
+under the tab bar in low windows; double lines in Settings; the install title and Back on one line
+again; the logo on the night sky. New: section colours, a primary button that follows the state,
+a mark on the longest of four periods (Russian interface only; check it when prices change), a title
+and a labelled Telegram button on sign-in. The screenshots here predate 2.5.9.
 
 2.5.8 is checked on Core dev `c04cfbb3`. "New ticket" in Support is readable again: Core made it
 a plain primary button with white text while the theme painted it mint. Tab bar labels fit on phones

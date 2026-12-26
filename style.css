@@ -737,7 +737,8 @@
   border: 2px solid var(--s-edge);
   border-top-width: 0;
   border-radius: 0;
-  background: var(--panel) linear-gradient(var(--s-edge), var(--s-edge)) 16px 0 / calc(100% - 32px) 1px no-repeat;
+  border-bottom-width: 0;
+  background: var(--panel) linear-gradient(var(--s-edge), var(--s-edge)) 62px 0 / calc(100% - 78px) 1px no-repeat;
   box-shadow: none;
   color: var(--text);
 }
@@ -754,6 +755,7 @@
 .theme-key-avio-soft.app-shell :is(.settings-links-block, .settings-list, .settings-admin-block) > .settings-row:not(:has(~ .settings-row)),
 .theme-key-avio-soft.app-shell .settings-list > .settings-row:not(.settings-row-policy):has(+ .settings-row-policy),
 .theme-key-avio-soft.app-shell .settings-list > .settings-row:has(+ .settings-row-logout) {
+  border-bottom-width: 2px;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
   box-shadow: 0 3px 0 var(--s-edge);
@@ -1852,9 +1854,9 @@
    and loses its number: step 1 is choosing the app. */
 .theme-key-avio-soft.app-shell .install-layout { grid-template-columns: var(--s-tap) minmax(0, 1fr); column-gap: var(--sp-3, 12px); }
 .theme-key-avio-soft.app-shell .install-layout > .install-topbar { display: contents; }
-.theme-key-avio-soft.app-shell .install-layout > .install-topbar > .install-back-btn { grid-column: 1; grid-row: 1; align-self: center; }
+.theme-key-avio-soft.app-shell .install-layout > .install-topbar > :is(.install-back-btn, .screen-back-link) { grid-column: 1; grid-row: 1; align-self: center; }
 .theme-key-avio-soft.app-shell .install-layout > .install-topbar > div:not(.install-platform-topbar) { grid-column: 2; grid-row: 1; align-self: center; }
-.theme-key-avio-soft.app-shell .install-layout > .install-topbar:not(:has(> .install-back-btn)) > div:not(.install-platform-topbar) { grid-column: 1 / -1; }
+.theme-key-avio-soft.app-shell .install-layout > .install-topbar:not(:has(> :is(.install-back-btn, .screen-back-link))) > div:not(.install-platform-topbar) { grid-column: 1 / -1; }
 .theme-key-avio-soft.app-shell .install-layout > :not(.install-topbar),
 .theme-key-avio-soft.app-shell .install-layout > .install-topbar > .install-platform-topbar { grid-column: 1 / -1; }
 .theme-key-avio-soft.app-shell .install-layout > .install-topbar > .install-platform-topbar {
@@ -3046,3 +3048,273 @@ html.theme-key-avio-soft .theme-effects-control .btn {
   .theme-key-avio-soft .bottom-nav .bottom-nav-label { font-size: 10px; letter-spacing: -0.03em; }
   .theme-key-avio-soft .bottom-nav:is(.bottom-nav-many, .bottom-nav-five:has(> .rail-admin-entry)) .bottom-nav-label { font-size: 9px; letter-spacing: -0.06em; }
 }
+
+/* ══ 2.5.9: fixes for Core 3.9.1, and colour that means something ═══════════
+   Design review of 25.12.2026. Tones live in tokens, so the dark variant has its own. */
+.theme-key-avio-soft {
+  --s-go-fill: linear-gradient(180deg, #1b8c54, #157a45);
+  --s-lift: 0 6px 18px rgb(40 90 140 / .07);
+  --s-card-on: linear-gradient(180deg, #cdf3df, #eefbf4);
+  --s-card-warn: linear-gradient(180deg, #ffeeb5, #fff8e0);
+  --s-meter-lilac: #e6e0fb;
+  --s-lilac-edge: #cfc2ff;
+  --s-chip: rgb(255 255 255 / .75);
+  --s-t-sky: #dff1ff;    --s-i-sky: #14659a;
+  --s-t-mint: #cff1de;   --s-i-mint: #137044;
+  --s-t-peach: #ffe3d0;  --s-i-peach: #a4451a;
+  --s-t-lilac: #e6deff;  --s-i-lilac: #5a3fd6;
+  --s-t-rose: #ffe0ea;   --s-i-rose: #b3265c;
+}
+.theme-key-avio-soft.theme-variant-dark {
+  --s-lift: none;
+  --s-card-on: var(--s-mint);
+  --s-card-warn: var(--s-amber);
+  --s-meter-lilac: var(--s-lilac);
+  --s-lilac-edge: #4a4378;
+  --s-chip: rgb(255 255 255 / .1);
+  --s-t-sky: #1f3148;    --s-i-sky: #8fd4ff;
+  --s-t-mint: #213b33;   --s-i-mint: #7fe0ae;
+  --s-t-peach: #40302b;  --s-i-peach: #ffb48f;
+  --s-t-lilac: #302b4d;  --s-i-lilac: #c9bcff;
+  --s-t-rose: #40283a;   --s-i-rose: #ff9ec0;
+}
+
+/* Checkout, top-ups and balance: a long payment method name used to push the sheet wider than the
+   phone, so the close button and the prices were cut off. The name wraps now: it carries the fee,
+   so it must be readable in full. */
+.theme-key-avio-soft .payment-method-picker { grid-template-columns: minmax(0, 1fr); }
+.theme-key-avio-soft.app-shell .payment-method-select-trigger > span { overflow: visible; font-size: 15px; line-height: 1.2; text-overflow: clip; text-wrap: balance; white-space: normal; }
+.theme-key-avio-soft.app-shell .payment-method-select-trigger > :is(svg, img):first-child { position: absolute; top: 50%; left: var(--sp-4, 16px); translate: 0 -50%; }
+.theme-key-avio-soft .dialog-body-scroll .scroll-area__viewport > div { min-width: 0 !important; }
+.theme-key-avio-soft .balance-topup-body { padding-bottom: 8px; }
+
+/* Home without a subscription: rows take their content's height, so on windows up to 780 px the
+   balance no longer covers the trial offer. With an offer on screen the empty status steps back. */
+.theme-key-avio-soft .home-layout:has(.home-compact-summary-inactive) { grid-template-rows: auto max-content !important; }
+.theme-key-avio-soft .home-bottom:has(.home-compact-summary-inactive) { grid-template-rows: minmax(max-content, 1fr) auto !important; grid-auto-rows: max-content; }
+.theme-key-avio-soft.app-shell section.home-compact-summary.home-compact-summary-inactive { min-height: max-content !important; }
+.theme-key-avio-soft .home-bottom:has(.trial-card) .home-compact-summary-inactive .compact-summary-head { display: none; }
+
+/* The primary button is the one that solves the problem on screen: renew when the end is near,
+   buy traffic when it has run out. */
+.theme-key-avio-soft .home-bottom:is(:has(.home-compact-summary-warning), :has(.premium-progress[aria-valuenow="100"])) .action-stack { display: flex; flex-direction: column; }
+.theme-key-avio-soft.app-shell .home-bottom:has(.home-compact-summary-warning) .action-stack [data-webapp-action="open-payment"],
+.theme-key-avio-soft.app-shell .home-bottom:has(.premium-progress[aria-valuenow="100"]):not(:has(.home-compact-summary-warning)) .action-stack [data-webapp-action="open-premium-topup"] {
+  order: -1;
+  border-color: transparent !important;
+  background: var(--s-go-fill) border-box !important;
+  box-shadow: 0 5px 0 var(--s-go-floor) !important;
+  color: #fff !important;
+}
+.theme-key-avio-soft.app-shell .home-bottom:is(:has(.home-compact-summary-warning), :has(.premium-progress[aria-valuenow="100"])) .action-stack .btn-primary {
+  border: 2px solid var(--s-edge) !important;
+  background: var(--panel) !important;
+  box-shadow: 0 4px 0 var(--s-floor) !important;
+  color: var(--s-link) !important;
+}
+
+/* Premium traffic line: words wrap instead of being cut, a spent meter turns amber. */
+.theme-key-avio-soft .home-compact-summary .compact-traffic-label { flex-wrap: wrap; row-gap: 2px; }
+.theme-key-avio-soft .home-compact-summary .compact-traffic-label :is(small, span) { overflow: visible !important; white-space: normal !important; }
+.theme-key-avio-soft .premium-progress { background: var(--s-meter-lilac); }
+.theme-key-avio-soft .home-bottom:has(.premium-progress[aria-valuenow="100"]) .compact-traffic-label > span { display: block !important; }
+.theme-key-avio-soft .home-bottom:has(.premium-progress[aria-valuenow="100"]) .compact-traffic-label small { display: block; color: var(--warning-text); }
+.theme-key-avio-soft .home-compact-summary .premium-progress[aria-valuenow="100"] > span { background: #e08a00 !important; }
+.theme-key-avio-soft .home-bottom:has(.premium-progress[aria-valuenow="100"]) .compact-traffic-item { position: relative; }
+.theme-key-avio-soft.app-shell .home-compact-summary .compact-traffic-help-trigger.btn { position: relative; }
+.theme-key-avio-soft.app-shell .home-bottom:has(.premium-progress[aria-valuenow="100"]) .compact-traffic-help-trigger.btn { position: absolute; top: 0; right: 0; }
+.theme-key-avio-soft.app-shell .home-compact-summary .compact-traffic-help-trigger.btn::after { content: ""; position: absolute; inset: -11px; }
+
+/* Subscription card: a lighter foot, a bigger term, tariff and balance side by side. */
+.theme-key-avio-soft.app-shell .home-compact-summary:not(.home-compact-summary-inactive, .home-compact-summary-warning) { background: var(--s-card-on); }
+.theme-key-avio-soft.app-shell .home-compact-summary-warning { background: var(--s-card-warn) !important; }
+.theme-key-avio-soft.app-shell .home-compact-summary:not(.home-compact-summary-inactive) .compact-status-copy h2 { font-size: 22px; line-height: 1.2; }
+.theme-key-avio-soft.app-shell .home-compact-summary:not(.home-compact-summary-inactive) .compact-summary-head-actions:has(.compact-tariff-action):has(.compact-balance) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+.theme-key-avio-soft.app-shell .home-compact-summary:not(.home-compact-summary-inactive) :is(.compact-tariff-action, .compact-balance) {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  line-height: 1.15;
+  white-space: normal;
+}
+.theme-key-avio-soft.app-shell .home-compact-summary:not(.home-compact-summary-inactive) .compact-summary-head-actions:has(.compact-balance) .compact-tariff-action > svg { display: none; }
+.theme-key-avio-soft.app-shell .home-compact-summary .compact-balance { display: flex; justify-content: space-between; text-align: left; }
+.theme-key-avio-soft.app-shell .home-compact-summary .compact-balance .compact-action-copy { justify-items: start; align-items: flex-start; text-align: left; }
+.theme-key-avio-soft.app-shell .home-compact-summary .compact-balance > svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--s-pick-soft);
+  color: var(--s-link);
+}
+
+/* Low windows (Telegram Desktop): the buttons come before the server status and above the tab bar. */
+@media (max-height: 640px) and (max-width: 1023px) {
+  .theme-key-avio-soft .home-layout:has(.home-compact-summary:not(.home-compact-summary-inactive)) > .home-brand { display: none; }
+  .theme-key-avio-soft .home-layout:has(.home-compact-summary:not(.home-compact-summary-inactive)) { grid-template-rows: max-content !important; align-content: start; }
+  .theme-key-avio-soft .home-bottom:has(.home-compact-summary:not(.home-compact-summary-inactive)) .action-stack { order: -1; }
+  .theme-key-avio-soft .home-bottom .home-compact-summary:not(.home-compact-summary-inactive) { order: -2; }
+  /* no room for the lock between the logo and the trial offer */
+  .theme-key-avio-soft.app-shell .home-bottom:has(.trial-card) .home-compact-summary-inactive { display: none; }
+}
+
+/* Buttons: light from above on the green one; premium top-up is lilac, so it does not compete. */
+.theme-key-avio-soft.app-shell :is(.btn-primary, .payment-submit-button):not(:disabled) { background: var(--s-go-fill) border-box; }
+.theme-key-avio-soft.app-shell .action-stack > .btn.btn[data-webapp-action="open-premium-topup"]:not(:disabled) {
+  border-color: var(--s-lilac-edge);
+  background: var(--s-lilac);
+  box-shadow: 0 4px 0 var(--s-lilac-edge);
+  color: var(--s-i-lilac);
+}
+.theme-key-avio-soft.app-shell [role="switch"][data-state="checked"] { border-color: var(--s-go-floor); background: var(--s-go); }
+/* Icon buttons are 44 px squares with a 20 px icon. */
+.theme-key-avio-soft.app-shell .btn:is(.btn-square, .btn-square-sm):not(.compact-traffic-help-trigger, .dialog-close-button, .home-banner-close) { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+.theme-key-avio-soft.app-shell .screen-back-link { justify-content: center; padding: 0; }
+.theme-key-avio-soft.app-shell :is(.screen-back-link, .btn-square, .btn-square-sm):not(.compact-traffic-help-trigger, .home-banner-close) > svg { width: 20px; height: 20px; }
+/* Copy, Refresh and the like are quieter than the main action. */
+.theme-key-avio-soft.app-shell :is(.copy-link-field, .partner-screen, .copy-row) .btn-secondary:not(.btn-square, .screen-back-link) { height: 44px; min-height: 44px; box-shadow: 0 3px 0 var(--s-edge); font-size: 15px; font-weight: 800; }
+
+/* A floor means "press me": cards that are only read lose it. */
+.theme-key-avio-soft.app-shell :is(.settings-profile, .devices-summary-card, .device-card, .bonus-card, .gift-entry, .support-overview-card, .support-list-card, .support-help-card, .payment-history-heading, .ph-row, .card:has(> .promo-apply-row)) { box-shadow: var(--s-lift) !important; }
+.theme-key-avio-soft.app-shell :is(.home-bottom, .devices-list, .content.with-nav) { gap: 12px !important; }
+
+/* Tariff list: limits in words, no "period" tag where a price is expected. */
+.theme-key-avio-soft .tariff-list .option-row-meta { display: none; }
+.theme-key-avio-soft .tariff-list .tariff-limit-badge { border-color: transparent; background: var(--s-chip); }
+.theme-key-avio-soft .tariff-list .tariff-limit-badge > * { display: none; }
+.theme-key-avio-soft .tariff-list .tariff-limit-badge::after { content: attr(title); }
+.theme-key-avio-soft .tariff-list .tariff-row-heading { flex-direction: column; align-items: flex-start; }
+
+/* The longest of four periods is marked: it has the lowest monthly price in every tariff of ours.
+   Check that when prices change. Russian interface only. */
+.theme-key-avio-soft.app-shell .payment-dialog-card:has([aria-label="Закрыть"]) .payment-dialog-body > .period-grid:has(> .period-card:nth-child(4)) { padding-top: 10px; }
+.theme-key-avio-soft.app-shell .payment-dialog-card:has([aria-label="Закрыть"]) .period-card:nth-child(4):last-child { position: relative; overflow: visible; }
+.theme-key-avio-soft.app-shell .payment-dialog-card:has([aria-label="Закрыть"]) .period-card:nth-child(4):last-child::before {
+  content: "выгоднее";
+  position: absolute;
+  top: -10px;
+  right: 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffd76a;
+  color: #5b3d00;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 15px;
+}
+@media (max-width: 374px) {
+  .theme-key-avio-soft.app-shell .payment-dialog-card:has([aria-label="Закрыть"]) .period-card:nth-child(4):last-child::before { padding: 1px 4px; font-size: 10px; }
+}
+
+/* Settings: every section has its colour. */
+.theme-key-avio-soft.app-shell .settings-row { --s-t: var(--s-t-sky); --s-i: var(--s-i-sky); }
+.theme-key-avio-soft.app-shell :is(.settings-row-payments, .settings-row-status) { --s-t: var(--s-t-mint); --s-i: var(--s-i-mint); }
+.theme-key-avio-soft.app-shell .settings-row-notifications { --s-t: var(--s-t-peach); --s-i: var(--s-i-peach); }
+.theme-key-avio-soft.app-shell :is(.settings-row-security, .settings-row-language) { --s-t: var(--s-t-lilac); --s-i: var(--s-i-lilac); }
+.theme-key-avio-soft.app-shell :is(.settings-row-partner, .settings-row-logout) { --s-t: var(--s-t-rose); --s-i: var(--s-i-rose); }
+.theme-key-avio-soft.app-shell .settings-row > svg:first-child {
+  box-sizing: border-box;
+  flex: none;
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -4px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--s-t);
+  color: var(--s-i) !important;
+}
+.theme-key-avio-soft.app-shell .settings-row:not(.settings-row-language) { grid-template-columns: 36px minmax(0, 1fr) auto; }
+.theme-key-avio-soft.app-shell .settings-row.settings-row-language { grid-template-columns: 36px minmax(0, 1fr); }
+.theme-key-avio-soft.app-shell .settings-row.settings-row-admin > svg:first-child { background: var(--panel); color: var(--s-admin-ink) !important; }
+
+/* Server status is green while everything works. */
+.theme-key-avio-soft.app-shell .server-status-card-icon { background: var(--s-t-mint); color: var(--s-i-mint); }
+.theme-key-avio-soft.app-shell .server-status-card-copy strong { font-weight: 800; }
+.theme-key-avio-soft.app-shell .server-status-card-copy small { color: var(--muted); font-size: 14px; }
+.theme-key-avio-soft.app-shell .server-status-card-copy small,
+.theme-key-avio-soft.app-shell .server-status-card-copy small * { opacity: 1; }
+/* Status screen: one line per working server, no latency to the probe host. */
+.theme-key-avio-soft .status-item:has(.status-item-online) :is(.status-item-name small, .status-metrics > small) { display: none; }
+.theme-key-avio-soft .status-item:has(.status-item-online) { min-height: 48px; padding-block: 10px; }
+.theme-key-avio-soft .status-item-name :is(strong, span) { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* Bonuses stay pink on their own tab too; the three figures are pastel tiles. */
+.theme-key-avio-soft.app-shell .bottom-nav button.active:has(> .lucide-gift) { border-color: color-mix(in srgb, var(--s-gift) 35%, var(--panel)); background: var(--s-t-rose); }
+.theme-key-avio-soft.app-shell .bottom-nav button.active:has(> .lucide-gift) :is(svg, .bottom-nav-label) { color: var(--s-i-rose); }
+.theme-key-avio-soft.app-shell :is(.bonus-card, .gift-entry) .screen-heading-icon { box-sizing: border-box; width: 40px; height: 40px; padding: 6px; border-radius: 14px; background: var(--s-t-rose); color: var(--s-i-rose); }
+.theme-key-avio-soft.app-shell :is(.bonus-card, .gift-entry) .screen-heading-icon svg { width: 26px; height: 26px; color: inherit; }
+.theme-key-avio-soft.app-shell .referral-stat { border-color: transparent; }
+.theme-key-avio-soft.app-shell .referral-stat:nth-child(1) { background: var(--s-t-sky); }
+.theme-key-avio-soft.app-shell .referral-stat:nth-child(2) { background: var(--s-t-mint); }
+.theme-key-avio-soft.app-shell .referral-stat:nth-child(3) { background: var(--s-t-rose); }
+.theme-key-avio-soft.app-shell .referral-stat dd { font-weight: 900; }
+.theme-key-avio-soft.app-shell .referral-stats > .referral-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.theme-key-avio-soft.app-shell .gift-status.activated { color: var(--s-i-mint); }
+
+/* Help topics wear the tariff pastels. */
+.theme-key-avio-soft.app-shell .support-help-card h2 { font-weight: 800; }
+.theme-key-avio-soft.app-shell .help-topic:nth-child(4n + 1) { background: var(--s-t-sky); }
+.theme-key-avio-soft.app-shell .help-topic:nth-child(4n + 2) { background: var(--s-t-mint); }
+.theme-key-avio-soft.app-shell .help-topic:nth-child(4n + 3) { background: var(--s-t-lilac); }
+.theme-key-avio-soft.app-shell .help-topic:nth-child(4n + 4) { background: var(--s-t-peach); }
+
+/* Devices: disconnecting is quieter than the device itself, the hardware id tells a person nothing. */
+.theme-key-avio-soft .device-card .device-meta { display: none; }
+.theme-key-avio-soft.app-shell .device-card .device-disconnect-button { width: auto; min-height: 44px; justify-self: start; padding: 0 12px; border-color: transparent; background: transparent; box-shadow: none; color: var(--danger-text); font-size: 14px; }
+
+/* Payment history: Refresh is an icon beside the title, no stub of a line under the number. */
+.theme-key-avio-soft.app-shell .payment-history-heading { position: relative; padding-right: 68px; }
+.theme-key-avio-soft.app-shell .payment-history-heading > .btn-sm { position: absolute; top: 16px; right: 16px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; gap: 0; padding: 0; font-size: 0 !important; }
+.theme-key-avio-soft.app-shell .payment-history-heading > .btn-sm > svg { width: 20px; height: 20px; }
+.theme-key-avio-soft.app-shell .ph-row > td.ph-id { border-bottom-color: transparent !important; background-image: none !important; box-shadow: none !important; }
+.theme-key-avio-soft.app-shell .admin-payment-purchases-table * { color: var(--muted); font-size: 12px; }
+
+/* Security: names and consequences are not cut. */
+.theme-key-avio-soft .security-screen .settings-row :is(strong, small) { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* Install: only real steps are numbered; the fourth card is about updating. */
+.theme-key-avio-soft .install-section-title { counter-increment: none !important; }
+.theme-key-avio-soft .install-section-title::before { display: none !important; }
+.theme-key-avio-soft .install-step-motion:nth-child(n + 4) .install-step { counter-increment: none; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4) .install-step::before { content: "↻"; background: var(--s-pick-soft); box-shadow: none; color: var(--s-link); }
+
+/* Sign-in: a title (inside the panel Core measures, or the card would cut its last line) and a
+   Telegram button with words on it. */
+.theme-key-avio-soft .auth-card:has(.telegram-login-button[aria-label^="Войти"]) .auth-mode-panel::before { content: "Вход в Avio VPN"; display: block; margin-bottom: 12px; color: var(--text); font: 900 22px/1.2 var(--font-sans); text-align: center; }
+.theme-key-avio-soft.app-shell .auth-provider-stack { display: flex; flex-wrap: wrap; justify-content: center; }
+.theme-key-avio-soft.app-shell .auth-provider-stack .telegram-login-button { display: flex; flex: 1 0 100% !important; width: 100% !important; max-width: none !important; aspect-ratio: auto !important; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.theme-key-avio-soft.app-shell .auth-provider-stack .telegram-login-button::after { content: attr(aria-label); font-size: 16px; font-weight: 800; }
+
+/* Contrast: errors, balance presets, and the blue logo on the night sky. */
+.theme-key-avio-soft :is(.status-line.error, .status-line[data-state="error"], .field-error) { color: var(--danger-text); }
+.theme-key-avio-soft .balance-presets button { color: var(--s-link) !important; }
+html[data-avio-daypart="night"] .theme-key-avio-soft.theme-variant-light .home-brand .brand-mark img { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 5px rgb(255 255 255 / .85)); }
+
+/* Evening: the sun is softer than the card and the button. */
+html[data-avio-daypart="evening"] .theme-key-avio-soft.theme-variant-light .avio-orb { top: calc(var(--content-safe-area-top, 0px) + 44px); right: 22px; width: 72px; height: 72px; opacity: .75; }
+
+/* Tab labels are 11 px where five of them fit; an admin's six keep the smaller size. */
+@media (min-width: 375px) and (max-width: 1023px) {
+  .theme-key-avio-soft.app-shell .bottom-nav:not(.bottom-nav-many):not(:has(> .rail-admin-entry)) .bottom-nav-label { font-size: 11px; line-height: 13px; }
+}
+/* Narrow phones: the meter's caption flows as one sentence, the main button stays on one line. */
+@media (max-width: 374px) {
+  .theme-key-avio-soft .home-compact-summary .compact-traffic-label > span { display: block; padding-right: 28px; }
+  .theme-key-avio-soft .home-compact-summary .compact-traffic-item { position: relative; }
+  .theme-key-avio-soft.app-shell .home-compact-summary .compact-traffic-help-trigger.btn { position: absolute; top: 0; right: 0; }
+}
+@media (max-width: 340px) {
+  .theme-key-avio-soft.app-shell .bottom-nav:not(.bottom-nav-many):not(:has(> .rail-admin-entry)) .bottom-nav-label { font-size: 9px; letter-spacing: -0.04em; }
+  .theme-key-avio-soft.app-shell .action-stack > .btn { font-size: 16px; }
+}
+.theme-key-avio-soft.app-shell .status-overview:is(.status-tone-operational, .status-tone-online) .status-overview-icon { background: var(--s-t-mint); color: var(--s-i-mint); }

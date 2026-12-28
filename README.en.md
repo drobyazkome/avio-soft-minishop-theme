@@ -154,6 +154,12 @@ Every commit is checked by Core's package validator in GitHub Actions; a tag bui
 Since 2.5.1 the theme supports Core's compact home (`WEBAPP_COMPACT_HOME_ENABLED`): the lock and
 its moods, and the mint, amber and sleeping cards work there too.
 
+2.6.0: the install screen is a path of three steps. The first button of steps 1 and 2 is large and green,
+the others are links: Core paints "Download" white and "Add subscription" green, and people skipped
+the install. Apps are one row with the recommended one first. Line breaks from the panel texts are
+kept; help and updates follow the steps without cards. Put the main button first in a step.
+Checked on the demo of Core dev `aa1ef51c`; the `install-*` screenshots are older.
+
 2.5.9 is checked on Core 3.9.1. Fixed: payment and top-up sheets wider than a phone because of a long
 payment method name; the balance covering the trial offer on windows up to 780 px; the main button
 under the tab bar in low windows; double lines in Settings; the install title and Back on one line

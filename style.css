@@ -1514,19 +1514,6 @@
 .theme-key-avio-soft.app-shell .install-step-icon { display: none; }
 .theme-key-avio-soft.app-shell .install-step::before { grid-column: 1; grid-row: 1; align-self: start; }
 .theme-key-avio-soft.app-shell .install-step-body { grid-column: 2; grid-row: 1; }
-/* A dashed line threads the steps together through the gaps between the cards. */
-.theme-key-avio-soft.app-shell .install-steps { position: relative; }
-.theme-key-avio-soft.app-shell .install-steps::before {
-  content: "";
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 33px;
-  width: 3px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(180deg, var(--s-go) 0 6px, transparent 6px 12px);
-  opacity: .45;
-}
 .theme-key-avio-soft.app-shell .install-step-motion { position: relative; }
 
 /* Short phones (Telegram often gives ~690px): tighter cards and buttons keep the lock
@@ -1921,7 +1908,6 @@
   mask: url("images/arrow-down.svg") center / contain no-repeat;
   pointer-events: none;
 }
-.theme-key-avio-soft.app-shell .install-steps::before { opacity: .6; }
 @keyframes s-nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 2px); } }
 @media (prefers-reduced-motion: reduce) {
   .theme-key-avio-soft.app-shell .install-step .install-actions::before { animation: none; }
@@ -3318,3 +3304,78 @@ html[data-avio-daypart="evening"] .theme-key-avio-soft.theme-variant-light .avio
   .theme-key-avio-soft.app-shell .action-stack > .btn { font-size: 16px; }
 }
 .theme-key-avio-soft.app-shell .status-overview:is(.status-tone-operational, .status-tone-online) .status-overview-icon { background: var(--s-t-mint); color: var(--s-i-mint); }
+
+/* ══ 2.6.0: Install in three steps — one obvious button per step ════════════ */
+
+/* Core paints "Download" white and "Add subscription" green, so the eye skipped step 1.
+   The first button of steps 1 and 2 is the one to press; the others are plain links. */
+.theme-key-avio-soft.app-shell .install-steps .install-actions { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(-n + 2) .install-actions .btn:first-child {
+  flex: 1 1 100%;
+  min-height: 56px;
+  margin-bottom: 5px;
+  border: 0;
+  background: var(--s-go-fill);
+  box-shadow: 0 5px 0 var(--s-go-floor);
+  color: #fff;
+  font-size: 18px;
+}
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(-n + 2) .install-actions .btn:first-child:active { box-shadow: 0 1px 0 var(--s-go-floor); }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(-n + 2) .install-actions .btn:not(:first-child) {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--s-link);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(-n + 2) .install-actions .btn:not(:first-child) svg { display: none; }
+
+/* The app picker is one row that scrolls: the recommended app is first and already chosen. */
+.theme-key-avio-soft.app-shell .install-app-picker.card-compact {
+  display: flex;
+  gap: 8px;
+  margin: -4px;
+  padding: 4px 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.theme-key-avio-soft.app-shell .install-app-picker .install-selector-block { display: contents; }
+.theme-key-avio-soft.app-shell .install-app-picker .install-section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme-key-avio-soft.app-shell .install-app-picker .install-apps { display: flex; flex: none; gap: 8px; }
+.theme-key-avio-soft.app-shell .install-app-picker .install-app-button {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 14px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* The title fits one line on a 375 px phone. */
+.theme-key-avio-soft.app-shell .install-topbar h1 { font-size: 21px; }
+
+/* Texts are short lines written one per action: keep the line breaks, read at arm's length. */
+.theme-key-avio-soft.app-shell .install-step-body h2 { font-size: 19px; line-height: 1.2; }
+.theme-key-avio-soft.app-shell .install-step-body p { color: var(--text); font-size: 15px; line-height: 1.45; white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere; }
+.theme-key-avio-soft.app-shell .install-step-body { gap: 9px; }
+
+/* Help and updates come after the path and stay quiet: no card, no arrows. */
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4) .install-step { border-style: dashed; background: none; box-shadow: none; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4) .install-step-body h2 { font-size: 16px; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4) .install-step-body p { color: var(--muted); font-size: 14px; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4):not(:last-child) .install-step::before { content: "?"; }
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4)::before,
+.theme-key-avio-soft.app-shell .install-step-motion:nth-child(n + 4) .install-actions::before { display: none !important; }
